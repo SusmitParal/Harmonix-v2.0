@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #E0F7F9;
+  --text-color: #004D40;
+  --scrollbar-thumb: #B2EBF2;
+}
+
+.dark {
+  --bg-color: #0f0518;
+  --text-color: #ffffff;
+  --scrollbar-thumb: #d946ef;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Scrollbar improvements for Light Mode accessibility */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22d3ee;
+}
+
+.visualizer-canvas {
+  mix-blend-mode: color-dodge;
+}
+
+.dark .visualizer-canvas {
+  mix-blend-mode: screen;
+}
+
+/* Fix for corner items visibility */
+.corner-accent {
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.dark .corner-accent {
+  text-shadow: 0 0 10px rgba(217,70,239,0.5);
+}
+
+@layer utilities {
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 10px;
+  }
+
+  .btn-geometric {
+    @apply border-2 border-[#d946ef] rounded-none bg-transparent hover:bg-[#d946ef]/10 transition-all duration-300 relative;
+    box-shadow: 4px 4px 0px 0px #d946ef;
+  }
+  
+  .btn-geometric:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px #d946ef;
+  }
+
+  .btn-geometric-cyan {
+    @apply border-2 border-[#22d3ee] rounded-none bg-transparent hover:bg-[#22d3ee]/10 transition-all duration-300 relative;
+    box-shadow: 4px 4px 0px 0px #22d3ee;
+  }
+
+  .btn-geometric-cyan:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px #22d3ee;
+  }
+
+  .animate-spin-slow {
+    animation: spin 3s linear infinite;
+  }
+}
